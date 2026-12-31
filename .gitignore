@@ -1,0 +1,23 @@
+# Runtime outputs & logs
+*.log
+*.bak
+baseline*.json
+scan*.json
+targets-*.json
+verify*.json
+scratch/
+dist/
+*.zip
+.tmp/
+
+# Local machine overrides
+*.local.json
+config/protected.local.json
+config/catalog.local.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,44 @@
+{
+  "_comment": "Known Windows cleanup candidates. group: A=normal user rights, low risk; B=needs UAC admin; C=needs user decision (app data / leftovers / app must be closed). mode: contents (empty folder, keep folder), folder (remove folder), files (delete files matching filter). requireClosed = process names that must not be running. Paths support %ENV% and * wildcards (exclude = child names to skip when wildcard expands). Machine-specific overrides can go in config/catalog.local.json (gitignored).",
+  "items": [
+    { "id": "user-temp", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\Temp", "mode": "contents", "note": "User temporary files; files in use are skipped automatically" },
+    { "id": "amd-dxcache", "group": "A", "path": "%LOCALAPPDATA%\\AMD\\DxCache", "mode": "contents", "note": "AMD DirectX shader cache; rebuilt automatically on app/game launch" },
+    { "id": "amd-glcache", "group": "A", "path": "%LOCALAPPDATA%\\AMD\\GLCache", "mode": "contents", "note": "AMD OpenGL shader cache; rebuilt automatically" },
+    { "id": "d3d-cache", "group": "A", "path": "%LOCALAPPDATA%\\D3DSCache", "mode": "contents", "note": "Windows Direct3D shader cache" },
+    { "id": "edge-cache", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Cache", "mode": "contents", "note": "Microsoft Edge web cache (bookmarks/passwords unaffected)" },
+    { "id": "edge-codecache", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\Default\\Code Cache", "mode": "contents", "note": "Microsoft Edge JS bytecode cache" },
+    { "id": "app-updaters", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\*-updater", "mode": "folder", "exclude": [ "antigravity-updater", "codex-updater", "openai-updater", "claude-updater", "cursor-updater", "vscode-updater" ], "note": "Electron app installer/updater caches; re-downloaded when apps check for updates" },
+    { "id": "vscode-crashpad", "group": "A", "path": "%APPDATA%\\Code\\Crashpad", "mode": "contents", "note": "VS Code crash dumps" },
+    { "id": "vscode-cache", "allowKeepPatterns": true, "group": "A", "path": "%APPDATA%\\Code\\Cache", "mode": "contents", "requireClosed": [ "Code" ], "note": "VS Code webview/UI cache" },
+    { "id": "uv-cache", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\uv\\cache", "mode": "folder", "note": "uv package cache; often hard-linked with venvs so actual freed space may be smaller than reported (prefer `uv cache clean` when available)" },
+    { "id": "pip-cache", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\pip\\cache", "mode": "contents", "note": "pip download cache" },
+    { "id": "npm-cache", "allowKeepPatterns": true, "group": "A", "path": "%LOCALAPPDATA%\\npm-cache\\_cacache", "mode": "folder", "note": "npm content-addressable download cache" },
+    { "id": "baidu-tmpnode", "group": "A", "path": "%APPDATA%\\baidunetdisk", "mode": "files", "filter": "*.tmp.node", "recurse": false, "requireClosed": [ "BaiduNetdisk", "YunDetectService" ], "note": "Baidu Netdisk leftover temporary plugin binaries; exit the client first" },
+    { "id": "baidu-cache", "group": "A", "path": "%APPDATA%\\baidunetdisk\\Cache", "mode": "contents", "requireClosed": [ "BaiduNetdisk", "YunDetectService" ], "note": "Baidu Netdisk UI cache" },
+    { "id": "baidu-accelerate", "group": "A", "path": "%APPDATA%\\baidu\\BaiduYunKernel\\.accelerate", "mode": "contents", "requireClosed": [ "BaiduNetdisk", "YunDetectService" ], "note": "Baidu Netdisk acceleration cache" },
+    { "id": "powerbi-lucia-index", "group": "A", "path": "%USERPROFILE%\\Microsoft\\Power BI Desktop Store App\\LuciaIndex", "mode": "folder", "requireClosed": [ "PBIDesktop" ], "note": "Power BI Q&A search index; rebuilt automatically (.pbix unaffected)" },
+    { "id": "powerbi-lucia-cache", "group": "A", "path": "%USERPROFILE%\\Microsoft\\Power BI Desktop Store App\\LuciaCache", "mode": "folder", "requireClosed": [ "PBIDesktop" ], "note": "Power BI cache" },
+    { "id": "powerbi-webview2", "allowKeepPatterns": true, "group": "A", "path": "%USERPROFILE%\\Microsoft\\Power BI Desktop Store App\\WebView2", "mode": "folder", "requireClosed": [ "PBIDesktop" ], "note": "Power BI embedded WebView2 cache" },
+
+    { "id": "windows-temp", "allowKeepPatterns": true, "group": "B", "path": "C:\\Windows\\Temp", "mode": "contents", "note": "Windows system temporary files (requires administrator)" },
+    { "id": "lghub-cache", "group": "B", "path": "C:\\ProgramData\\LGHUB\\cache", "mode": "contents", "note": "Logitech G HUB download cache; keeps sibling depots folder (may re-download quickly)" },
+    { "id": "timi-update", "group": "B", "path": "C:\\ProgramData\\Timi Personal Computing\\Update", "mode": "contents", "note": "Game launcher update package cache (may regenerate quickly)" },
+    { "id": "amd-installer", "allowKeepPatterns": true, "group": "B", "path": "C:\\AMD", "mode": "contents", "note": "Extracted AMD driver/chipset installer packages (installed drivers unaffected)" },
+    { "id": "wu-download", "allowKeepPatterns": true, "group": "B", "path": "C:\\Windows\\SoftwareDistribution\\Download", "mode": "contents", "note": "Windows Update download cache; clean only when no reboot/update is pending" },
+
+    { "id": "wechat3-xplugin", "group": "C", "path": "%APPDATA%\\Tencent\\WeChat\\XPlugin", "mode": "folder", "note": "Legacy WeChat 3.x plugin folder; remove only if confirmed migrated to WeChat 4.x (xwechat) or uninstalled" },
+    { "id": "xmind-electron-cache", "allowKeepPatterns": true, "group": "C", "path": "%APPDATA%\\Xmind\\Electron v3", "mode": "folder", "requireClosed": [ "Xmind" ], "note": "Xmind Electron v3 data/cache folder; confirm before removing whole folder" },
+    { "id": "webhelper", "group": "C", "path": "C:\\ProgramData\\webhelper-*", "mode": "folder", "note": "Legacy webhelper installer leftovers; confirm unused before removing (requires administrator)" },
+    { "id": "feishu-aha", "group": "C", "path": "%APPDATA%\\LarkShell\\aha", "mode": "folder", "requireClosed": [ "Feishu", "Lark", "LarkShell" ], "note": "Feishu/Lark data directory; may contain local databases (e.g. calendar.db) — skip by default; exit client first and never touch sdk_storage" },
+    { "id": "feishu-sandbox", "group": "C", "path": "%APPDATA%\\LarkShell\\sandbox_runtime", "mode": "folder", "requireClosed": [ "Feishu", "Lark", "LarkShell" ], "note": "Feishu/Lark mini-app sandbox runtime; re-downloaded when needed" },
+    { "id": "feishu-profile-explorer", "group": "C", "path": "%APPDATA%\\LarkShell\\profile_explorer", "mode": "folder", "requireClosed": [ "Feishu", "Lark", "LarkShell" ], "note": "Feishu/Lark embedded browser cache" },
+    { "id": "android-sdk", "group": "C", "path": "%LOCALAPPDATA%\\Android\\Sdk", "mode": "folder", "note": "Android SDK; remove only if no longer developing for Android" },
+    { "id": "matlab-servicehost", "group": "C", "path": "%LOCALAPPDATA%\\MathWorks\\ServiceHost", "mode": "folder", "note": "MATLAB ServiceHost; MATLAB reinstalls it automatically when launched" },
+    { "id": "wemeet", "group": "C", "path": "%APPDATA%\\Tencent\\WeMeet", "mode": "folder", "requireClosed": [ "wemeetapp" ], "note": "Tencent Meeting cache and session data (may require signing in again)" },
+    { "id": "netease-uu", "group": "C", "path": "%APPDATA%\\Netease\\UU", "mode": "folder", "requireClosed": [ "uu" ], "note": "NetEase UU accelerator data/cache" }
+  ],
+  "commands": [
+    { "id": "dism-component-cleanup", "group": "B", "command": "dism /Online /Cleanup-Image /StartComponentCleanup", "note": "WinSxS component cleanup; run only when no reboot is pending; error 5 (0x80070005) means reboot first. Never add /ResetBase without explicit user consent." },
+    { "id": "recycle-bin", "group": "C", "command": "Clear-RecycleBin -DriveLetter C -Force", "note": "Empty the Recycle Bin; always ask the user first" }
+  ]
+}

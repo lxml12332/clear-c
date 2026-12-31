@@ -1,0 +1,12 @@
+{
+  "_comment": "Example per-machine override file. Run scripts/init-protected.ps1 to generate config/protected.local.json automatically (gitignored). Entries here merge with config/protected.default.json; matching paths override defaults. Set strict=true on small critical folders so any file count drop raises WARN.",
+  "protected": [
+    { "path": "D:\\WorkProjects", "reason": "Active work repositories and project files", "size": true },
+    { "path": "D:\\MigratedApps\\ExampleApp", "reason": "Target of migrated ExampleApp junction", "size": true },
+    { "path": "%USERPROFILE%\\.config\\my-tool", "reason": "Critical small config folder", "size": true, "strict": true }
+  ],
+  "junctions": [
+    { "path": "%LOCALAPPDATA%\\ExampleApp\\User Data", "target": "D:\\MigratedApps\\ExampleApp" }
+  ],
+  "neverJunction": []
+}
